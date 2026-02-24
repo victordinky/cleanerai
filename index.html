@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cleaner AI – Legal & Compliance</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f2f2f7;
+      color: #1c1c1e;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER */
+    header {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid #e5e5ea;
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, #007aff, #5856d6);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .logo-text { font-size: 17px; font-weight: 700; color: #1c1c1e; }
+    .logo-sub { font-size: 13px; color: #8e8e93; margin-left: auto; }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 64px 24px 48px;
+    }
+    .hero h1 { font-size: 34px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.5px; }
+    .hero p { font-size: 17px; color: #636366; max-width: 480px; margin: 0 auto; line-height: 1.6; }
+
+    /* CARDS GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 24px 64px;
+      width: 100%;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+      transition: box-shadow 0.2s, transform 0.2s;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.1); transform: translateY(-2px); }
+
+    .card-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 4px;
+    }
+    .card-icon svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .icon-blue { background: linear-gradient(135deg, #007aff, #5ac8fa); }
+    .icon-purple { background: linear-gradient(135deg, #5856d6, #af52de); }
+    .icon-green { background: linear-gradient(135deg, #34c759, #30d158); }
+
+    .card h2 { font-size: 17px; font-weight: 600; }
+    .card p { font-size: 14px; color: #636366; line-height: 1.55; flex: 1; }
+    .card-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: #007aff;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .card-link::after { content: "→"; }
+
+    /* CONTACT SECTION */
+    .contact-section {
+      max-width: 880px;
+      margin: 0 auto 64px;
+      padding: 0 24px;
+      width: 100%;
+    }
+    .contact-box {
+      background: #fff;
+      border-radius: 16px;
+      padding: 32px 36px;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      align-items: flex-start;
+    }
+    .contact-box h2 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+    .contact-box p { font-size: 14px; color: #636366; margin-bottom: 16px; max-width: 380px; line-height: 1.6; }
+
+    .contact-details { flex: 1; min-width: 220px; }
+    .contact-cta { display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover { opacity: 0.85; }
+    .btn-primary { background: #007aff; color: #fff; }
+    .btn-secondary { background: #f2f2f7; color: #1c1c1e; }
+    .btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .detail-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; font-size: 14px; color: #3a3a3c; }
+    .detail-row svg { width: 16px; height: 16px; fill: none; stroke: #8e8e93; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; margin-top: 2px; }
+    .detail-row a { color: #007aff; text-decoration: none; }
+    .detail-row a:hover { text-decoration: underline; }
+
+    /* FOOTER */
+    footer {
+      margin-top: auto;
+      border-top: 1px solid #e5e5ea;
+      background: #fff;
+      padding: 20px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #8e8e93;
+    }
+    footer a { color: #8e8e93; text-decoration: none; }
+    footer a:hover { color: #007aff; }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+
+    /* BADGE */
+    .gdpr-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f0fdf4;
+      color: #16a34a;
+      border: 1px solid #bbf7d0;
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+    .gdpr-badge::before { content: "✓"; font-weight: 700; }
+
+    @media (max-width: 560px) {
+      .hero h1 { font-size: 26px; }
+      .container { padding: 48px 16px 40px; }
+      .contact-box { padding: 24px 20px; }
+      header { padding: 14px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+    </div>
+    <span class="logo-text">Cleaner AI</span>
+    <span class="logo-sub">cleanerai.site</span>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="gdpr-badge">GDPR Compliant</div>
+    <h1>Legal &amp; Compliance</h1>
+    <p>All legal documents for Cleaner AI. Your privacy is our priority — all data processing happens entirely on your device.</p>
+  </section>
+
+  <!-- DOCUMENT CARDS -->
+  <div class="grid">
+    <a class="card" href="/terms">
+      <div class="card-icon icon-blue">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <h2>Terms of Use</h2>
+      <p>The rules and conditions governing your use of the Cleaner AI application, including license, acceptable use, and liability.</p>
+      <span class="card-link">Read Terms</span>
+    </a>
+
+    <a class="card" href="/privacy-policy">
+      <div class="card-icon icon-purple">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h2>Privacy Policy</h2>
+      <p>How we handle your data — spoiler: we don't collect any. All photos, contacts, and files stay on your device.</p>
+      <span class="card-link">Read Policy</span>
+    </a>
+
+    <a class="card" href="mailto:support@cleanerai.site">
+      <div class="card-icon icon-green">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <h2>Data Requests</h2>
+      <p>Exercise your GDPR rights — access, deletion, portability and more. We respond to all requests within 30 days.</p>
+      <span class="card-link">Submit Request</span>
+    </a>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="contact-section">
+    <div class="contact-box">
+      <div class="contact-details">
+        <h2>Contact &amp; Support</h2>
+        <p>Have a question about your data, our practices, or the app? We're here to help.</p>
+
+        <div class="detail-row">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span><a href="mailto:support@cleanerai.site">support@cleanerai.site</a></span>
+        </div>
+        <div class="detail-row">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span><a href="https://cleanerai.site" target="_blank">cleanerai.site</a></span>
+        </div>
+        <div class="detail-row">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>HOREA SRL, Reg. No. 681527065<br />B-dul 1 Decembrie 1918 Nr. 196, Apt. 27<br />540003 Târgu Mureș, Romania</span>
+        </div>
+      </div>
+
+      <div class="contact-cta">
+        <a href="mailto:support@cleanerai.site" class="btn btn-primary">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Email Support
+        </a>
+        <a href="https://apps.apple.com" class="btn btn-secondary">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+          App Store Page
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2026 HOREA SRL · All rights reserved.</span>
+    <div class="footer-links">
+      <a href="/terms">Terms of Use</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="mailto:support@cleanerai.site">Contact</a>
+    </div>
+  </footer>
+
+</body>
+</html>
